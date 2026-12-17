@@ -77,3 +77,13 @@
   }
   .project-entry { break-inside: avoid; }
 }
+
+.contact-address {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: .3rem .75rem;
+}
+.contact-address span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
