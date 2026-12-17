@@ -9,12 +9,12 @@ function setTheme(theme) {
   root.style.colorScheme = theme;
   themeButton.innerHTML = theme === 'dark' ? sun : moon;
   themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
-  try { localStorage.setItem('bento_theme', theme); } catch {}
+  try { localStorage.setItem('portfolio_theme_v2', theme); } catch {}
 }
 
 let theme;
-try { theme = localStorage.getItem('bento_theme'); } catch {}
-setTheme(theme === 'light' ? 'light' : 'dark');
+try { theme = localStorage.getItem('portfolio_theme_v2'); } catch {}
+setTheme(theme === 'dark' ? 'dark' : 'light');
 themeButton.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
 
 const toast = document.querySelector('#toast');
