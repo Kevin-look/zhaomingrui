@@ -1,0 +1,79 @@
+#awards, #project-experience, #experience { scroll-margin-top: 5.5rem; }
+.awards-card .card-heading h2,
+.project-experience .card-heading h2 {
+  font: inherit;
+}
+.awards-card .highlights-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.awards-card .highlight-box {
+  justify-content: flex-start;
+  padding: 1rem;
+  min-width: 0;
+}
+.awards-card .highlight-val {
+  font-size: clamp(1.08rem, 1.5vw, 1.28rem);
+  line-height: 1.3;
+  color: var(--accent-text);
+}
+.awards-card .highlight-label {
+  color: var(--text-primary);
+  font-size: .94rem;
+  line-height: 1.5;
+  margin-top: .35rem;
+}
+.award-meta {
+  color: var(--text-secondary);
+  font-size: .88rem;
+}
+.project-entry + .project-entry {
+  border-top: 1px solid var(--border-hairline);
+  margin-top: 1.3rem;
+  padding-top: 1.25rem;
+}
+.project-entry h3 {
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+.project-entry header p {
+  color: var(--text-secondary);
+  font-size: .88rem;
+  margin-top: .18rem;
+}
+.project-entry dl {
+  margin: .75rem 0 0;
+  display: grid;
+  gap: .55rem;
+}
+.project-entry dl div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 12%) minmax(0, 1fr);
+  gap: .2rem .8rem;
+}
+.project-entry dt {
+  color: var(--text-primary);
+  font-weight: 620;
+}
+.project-entry dd {
+  color: var(--text-secondary);
+  margin: 0;
+}
+#experience .connect-list {
+  justify-content: flex-start;
+}
+@media (max-width: 850px) {
+  .awards-card .highlights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .project-entry dl div {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .awards-card .highlights-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .project-entry { break-inside: avoid; }
+}

@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="我在 DSLab 做多模态分割实验，也参与了「言出机随」的开发。">
+  <link rel="alternate" hreflang="zh-CN" href="index.html?v=7">
+  <link rel="alternate" hreflang="en" href="en.html?v=7">
+  <title>赵明锐 · Mingrui Zhao</title>
+
+  <!-- 核心 Bento Grid 展示样式（支持浅色/深色模式、响应式与打印简历视图） -->
+  <style id="core-styles">
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-card: #ffffff;
+      --bg-subtle: #f7f8fa;
+      --bg-pill: #f1f3f6;
+      --bg-hover: #eaedf2;
+      --bg-nav: rgba(244, 245, 247, 0.82);
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border-hairline: rgba(17, 24, 39, 0.08);
+      --border-strong: rgba(17, 24, 39, 0.14);
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.09);
+      --accent-text: #1d4ed8;
+      --gold-bg: #fef9c3;
+      --gold-text: #a16207;
+      --green-bg: #ecfdf5;
+      --green-text: #047857;
+      --green-dot: #10b981;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.03), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 10px 28px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --radius-card: 20px;
+      --radius-inner: 14px;
+      --radius-pill: 999px;
+      --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b0d12;
+      --bg-card: #151821;
+      --bg-subtle: #1c202c;
+      --bg-pill: #222736;
+      --bg-hover: #282e3f;
+      --bg-nav: rgba(11, 13, 18, 0.82);
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-text: #60a5fa;
+      --gold-bg: rgba(234, 179, 8, 0.15);
+      --gold-text: #facc15;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-text: #34d399;
+      --green-dot: #10b981;
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color var(--transition), color var(--transition);
+      min-height: 100vh;
+    }
+
+    /* 顶部毛玻璃导航栏 */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-nav);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-badge {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .theme-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+
+    .theme-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* 主体 Bento 网格容器 */
+    .bento-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .bento-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .bento-row-3 {
+      display: grid;
+      grid-template-columns: 42fr 26fr 32fr;
+      gap: 20px;
+    }
+
+    /* 通用 Bento 卡片 */
+    .bento-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), border-color var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bento-card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-heading-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Row 1 - Card 1: 个人名片 */
+    .profile-card {
+      flex-direction: row;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .avatar-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: linear-gradient(145deg, #e0ecff 0%, #f1f5f9 100%);
+      border: 3px solid var(--bg-subtle);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    [data-theme="dark"] .avatar-box {
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+    }
+
+    .avatar-box img,
+    .avatar-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .profile-name {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+
+    .profile-subtitle {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .profile-bio {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--bg-pill);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .status-pill.open {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: transparent;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-dot);
+    }
+
+    /* Row 1 - Card 2: 核心项目（图文并茂） */
+    .featured-card {
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+      justify-content: space-between;
+    }
+
+    .featured-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-bg);
+      color: var(--gold-text);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .featured-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .featured-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .featured-visual {
+      width: 176px;
+      height: 156px;
+      flex-shrink: 0;
+      border-radius: var(--radius-inner);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .featured-visual img,
+    .featured-visual svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 标签胶囊 */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-pill);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    /* Row 2 - Card 3: 学术探索与科研（带缩略插画） */
+    .research-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .research-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px;
+      border-radius: var(--radius-inner);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .research-item:hover {
+      background: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+
+    .research-thumb {
+      width: 76px;
+      height: 76px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .research-thumb svg,
+    .research-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .research-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .research-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .research-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+
+    /* Row 2 - Card 4: 技术栈 */
+    .stack-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stack-group-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stack-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: all var(--transition);
+    }
+
+    .stack-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .stack-pill svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    /* Row 3 - Card 5: 经历轨迹时间线 */
+    .timeline {
+      position: relative;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--border-hairline);
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -18px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+    }
+
+    .timeline-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-text);
+      margin-bottom: 2px;
+    }
+
+    .timeline-text {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Row 3 - Card 6: 核心亮点 2x2 */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      flex: 1;
+    }
+
+    .highlight-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-inner);
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .highlight-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .highlight-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Row 3 - Card 7: 与我联系 */
+    .connect-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .connect-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all var(--transition);
+    }
+
+    .connect-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .connect-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .connect-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--text-secondary);
+    }
+
+    .shield-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--green-bg);
+      color: var(--green-text);
+      white-space: nowrap;
+    }
+
+    .connect-btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+      justify-content: center;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .connect-btn.primary svg {
+      color: #ffffff;
+    }
+
+    .connect-btn.primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* 页脚 */
+    .site-footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 16px;
+    }
+
+    .privacy-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--green-text);
+      background: var(--green-bg);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    /* Toast 轻提示 */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translate(-50%, -14px);
+      background: var(--text-primary);
+      color: var(--bg-card);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 9999;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* 响应式布局 */
+    @media (max-width: 960px) {
+      .bento-row-2,
+      .bento-row-3 {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-inner {
+        padding: 12px 16px;
+      }
+      .nav-badge {
+        display: none;
+      }
+      .bento-container {
+        padding: 18px 14px 88px;
+        gap: 14px;
+      }
+      .bento-card {
+        padding: 20px 18px;
+      }
+      .profile-card,
+      .featured-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .status-pills,
+      .tag-row {
+        justify-content: center;
+      }
+      .featured-badge {
+        margin: 0 auto;
+      }
+      .featured-visual {
+        width: 100%;
+        max-width: 240px;
+        height: 150px;
+      }
+      .research-item {
+        flex-direction: column;
+      }
+      .research-thumb {
+        width: 100%;
+        height: 110px;
+      }
+    }
+
+    /* 打印 / 导出 PDF 简历视图 */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .navbar,
+      .toast,
+      [data-editor-only] {
+        display: none !important;
+      }
+      .bento-container {
+        max-width: 100%;
+        padding: 0;
+        gap: 12px;
+      }
+      .bento-card {
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+        break-inside: avoid;
+        padding: 16px;
+      }
+      .connect-btn.primary {
+        display: none !important;
+      }
+    }
+  </style>
+
+  <!-- 站长本地编辑抽屉样式（导出纯净版时自动剔除） -->
+  
+  <link rel="stylesheet" href="sections.css?v=7">
+</head>
+<body style="overscroll-behavior: none auto;">
+  <!-- 顶部毛玻璃导航栏 -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span id="nav-name">赵明锐 · Mingrui Zhao</span>
+        <span class="nav-badge" id="nav-org">兰州大学 · LZU DSLab</span>
+      </a>
+      <div class="nav-right">
+        <nav aria-label="主导航">
+          <ul class="nav-links">
+            <li><a href="#top">主页</a></li>
+            <li><a href="#awards">竞赛</a></li><li><a href="#project-experience">研究项目</a></li>
+            <li><a href="#stack">技术栈</a></li>
+            <li><a href="#experience">个人经历</a></li>
+            <li><a href="#connect">联系我</a></li>
+          </ul>
+        </nav>
+        <a class="theme-btn" href="en.html?v=7" lang="en" hreflang="en" style="min-width: 42px; text-decoration: none; padding: 0 6px;">EN</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换浅色或深色主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bento Grid 主内容区 -->
+  <main class="bento-container" id="top">
+    <!-- Row 1: 个人名片 + 核心项目 -->
+    <div class="bento-row-2">
+      <!-- Card 1: 个人名片 -->
+      <section class="bento-card profile-card" aria-label="个人简介">
+        <div class="avatar-box" id="avatar-box"><svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="avBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#dbeafe"></stop>
+              <stop offset="100%" stop-color="#e0e7ff"></stop>
+            </linearGradient>
+          </defs>
+          <rect width="160" height="160" fill="url(#avBg)"></rect>
+          <circle cx="80" cy="148" r="54" fill="#1e293b"></circle>
+          <path d="M58 112 Q80 128 102 112 L106 146 L54 146 Z" fill="#3b82f6"></path>
+          <rect x="69" y="92" width="22" height="22" rx="8" fill="#f3cfa7"></rect>
+          <circle cx="80" cy="68" r="32" fill="#fbd8b2"></circle>
+          <path d="M48 64 C48 38 64 28 82 28 C102 28 113 40 112 64 C106 52 96 48 80 48 C65 48 54 53 48 64 Z" fill="#1e293b"></path>
+          <rect x="57" y="64" width="18" height="12" rx="4" fill="none" stroke="#1e293b" stroke-width="2.5"></rect>
+          <rect x="85" y="64" width="18" height="12" rx="4" fill="none" stroke="#1e293b" stroke-width="2.5"></rect>
+          <line x1="75" y1="70" x2="85" y2="70" stroke="#1e293b" stroke-width="2.5"></line>
+          <circle cx="66" cy="70" r="2.2" fill="#1e293b"></circle>
+          <circle cx="94" cy="70" r="2.2" fill="#1e293b"></circle>
+          <path d="M72 84 Q80 90 88 84" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linecap="round"></path>
+        </svg></div>
+        <div class="profile-info">
+          <h1 class="profile-name" id="p-name">赵明锐 (Mingrui Zhao)</h1>
+          <div class="profile-subtitle" id="p-subtitle">兰州大学计算机科学与技术本科生 · DSLab 成员</div>
+          <p class="profile-bio" id="p-bio">我在 DSLab 做多模态分割实验，也参与了「言出机随」的开发。</p>
+          <div class="status-pills">
+            <span class="status-pill" id="p-location-wrap" style="display: inline-flex;">
+              <span aria-hidden="true">📍</span>
+              <span id="p-location">兰州 · 兰州大学</span>
+            </span>
+            <span class="status-pill open" id="p-status-wrap" style="display: inline-flex;">
+              <span class="status-dot"></span>
+              <span id="p-status">欢迎交流科研与实习机会</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 2: 核心项目（图文并茂） -->
+      <section class="bento-card featured-card" aria-label="核心项目">
+        <div class="featured-content">
+          <div class="featured-badge">★ 核心项目 / Featured Project</div>
+          <h2 class="featured-title" id="f-title">「言出机随」CodeCanvas</h2>
+          <p class="featured-desc" id="f-desc">面向 OpenHarmony 的低代码机器人任务开发工具。自然语言指令生成工作流，先在 3D 环境中预演，再下发给设备。</p>
+          <p class="featured-desc"><strong>我的分工</strong> 我负责工作台前端与任务解释，让流程图、Blockly 积木和代码随执行步骤同步高亮。</p>
+          <div class="tag-row" id="f-tags"><span class="tag">OpenHarmony</span><span class="tag">Blockly</span><span class="tag">3D</span></div>
+        </div>
+        <div class="featured-visual" id="featured-visual"><svg viewBox="0 0 220 190" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="rbBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#eff6ff"></stop>
+              <stop offset="100%" stop-color="#f8fafc"></stop>
+            </linearGradient>
+            <linearGradient id="armGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3b82f6"></stop>
+              <stop offset="100%" stop-color="#1d4ed8"></stop>
+            </linearGradient>
+          </defs>
+          <rect width="220" height="190" fill="url(#rbBg)"></rect>
+          <ellipse cx="105" cy="154" rx="64" ry="14" fill="#cbd5e1" opacity="0.5"></ellipse>
+          <!-- 移动底盘 -->
+          <path d="M52 132 L105 112 L158 132 L105 152 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"></path>
+          <path d="M52 132 L105 152 L105 162 L52 142 Z" fill="#94a3b8"></path>
+          <path d="M158 132 L105 152 L105 162 L158 142 Z" fill="#64748b"></path>
+          <circle cx="72" cy="148" r="7" fill="#1e293b"></circle>
+          <circle cx="138" cy="148" r="7" fill="#1e293b"></circle>
+          <!-- 机械臂基座与连杆 -->
+          <ellipse cx="105" cy="126" rx="18" ry="8" fill="#334155"></ellipse>
+          <path d="M98 124 L82 78 L92 74 L110 122 Z" fill="url(#armGrad)"></path>
+          <circle cx="87" cy="76" r="8" fill="#1e293b" stroke="#ffffff" stroke-width="2"></circle>
+          <path d="M89 72 L134 52 L138 61 L93 81 Z" fill="#60a5fa"></path>
+          <circle cx="136" cy="56" r="6.5" fill="#1e293b" stroke="#ffffff" stroke-width="2"></circle>
+          <!-- 末端夹爪 -->
+          <path d="M141 58 L154 66 M140 53 L154 48" stroke="#334155" stroke-width="3" stroke-linecap="round"></path>
+          <!-- OpenHarmony & ROS 2 徽章 -->
+          <rect x="14" y="16" width="84" height="22" rx="11" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"></rect>
+          <circle cx="26" cy="27" r="4" fill="#2563eb"></circle>
+          <text x="35" y="31" font-size="9.5" font-weight="700" fill="#1e3a8a" font-family="sans-serif">OpenHarmony</text>
+          <rect x="148" y="90" width="58" height="22" rx="11" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.2"></rect>
+          <circle cx="159" cy="101" r="3.5" fill="#10b981"></circle>
+          <text x="167" y="104.5" font-size="9.5" font-weight="700" fill="#065f46" font-family="sans-serif">3D</text>
+        </svg></div>
+      </section>
+    </div>
+
+<section class="bento-card awards-card" id="awards" aria-labelledby="awards-heading"><div class="card-heading"><h2 id="awards-heading">竞赛成绩</h2></div><div class="highlights-grid" id="highlights-grid"><article class="highlight-box"><h3 class="highlight-val">全国第 1 名 · 一等奖</h3><p class="highlight-label">2026 开源鸿蒙大学生创新大赛</p><p class="award-meta">言出机随 · 团队项目</p></article><article class="highlight-box"><h3 class="highlight-val">省赛第 1 名</h3><p class="highlight-label">互联网＋大学生创新创业大赛</p><p class="award-meta">言出机随 · 团队项目 · 最终评分 91.54</p></article><article class="highlight-box"><h3 class="highlight-val">甘肃赛区二等奖 · 入围国赛</h3><p class="highlight-label">第八届全国高校计算机能力挑战赛</p><p class="award-meta">C 语言赛项 · 本研组 · 个人成绩</p></article></div></section>
+<section class="bento-card project-experience" id="project-experience" aria-labelledby="project-heading"><div class="card-heading"><h2 id="project-heading">项目经历</h2><span class="card-heading-sub">Projects & Research</span></div><article class="project-entry"><header><h3>言出机随 · CodeCanvas</h3><p>2026 · 团队项目</p></header><dl><div><dt>项目背景</dt><dd>面向机器人教学与任务开发。使用者先选设备，再输入自然语言指令。系统生成任务、校验设备能力并转换成工作流，供 3D 仿真和真机执行使用。</dd></div><div><dt>我做的工作</dt><dd>我负责工作台布局和任务解释层，接入生成教学规格的模型调用，并实现流程图、Blockly 积木与代码三种视图。通过执行路径把每一步对应到三个视图，让使用者在预演和检查时能定位到同一个动作。</dd></div><div><dt>产出与结果</dt><dd>项目获得 2026 开源鸿蒙大学生创新大赛全国第 1 名、一等奖，以及互联网＋大学生创新创业大赛省赛第 1 名。</dd></div></dl></article><article class="project-entry"><header><h3>多模态分割中的目标缺失</h3><p>2026 · DSLab 本科科研</p></header><dl><div><dt>项目背景</dt><dd>当给定的物体没有出现在图像里时，分割模型仍可能画出掩码。我在 Sa2VA 上做正负样本对照，观察它什么时候会给不存在的目标生成分割结果。</dd></div><div><dt>我做的工作</dt><dd>比较同一批样本上的不同问法与「目标不存在」显式选项，检查分割标记处的置信度和隐藏状态，再用缩放、裁边和色彩变化观察掩码是否稳定。</dd></div><div><dt>产出与结果</dt><dd>整理了提示词对照、目标存在性复核、隐藏状态提取和逐像素不确定性分析脚本。</dd></div></dl></article><article class="project-entry"><header><h3>数字逻辑与数据结构</h3><p>2026 · 课程实践</p></header><dl><div><dt>项目背景</dt><dd>在数字逻辑实验中用 Multisim 搭建触发器和计数器电路。在数据结构实验中用 C 实现图的遍历、最小生成树和关键活动分析。</dd></div><div><dt>我做的工作</dt><dd>用状态表检查计数器的预期序列。在图的关键活动实验中分别使用有向无环图和带环输入，检验正常结果和异常输入处理。</dd></div><div><dt>产出与结果</dt><dd>整理了实验接线、状态表以及 C 程序的测试记录。</dd></div></dl></article></section>
+    <!-- Row 2: 学术探索与科研 + 技术栈 -->
+    <div class="bento-row-2" id="projects">
+      <!-- Card 3: 学术探索与科研 -->
+      <section class="bento-card" aria-label="学术探索与科研">
+        <div class="card-heading">
+          <span>学术探索与科研</span>
+          <span class="card-heading-sub">Research &amp; Development</span>
+        </div>
+        <div class="research-list" id="research-list"><div class="research-item"><div class="research-thumb" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" fill="#eef2ff"></rect>
+          <rect x="12" y="18" width="76" height="52" rx="8" fill="#1e293b"></rect>
+          <path d="M32 58 C34 38 48 32 58 38 C68 44 68 58 58 62 C48 66 30 64 32 58 Z" fill="#3b82f6" opacity="0.75" stroke="#93c5fd" stroke-width="2" stroke-dasharray="4 2"></path>
+          <rect x="28" y="30" width="42" height="36" rx="4" fill="none" stroke="#34d399" stroke-width="1.8"></rect>
+          <circle cx="24" cy="82" r="4" fill="#3b82f6"></circle>
+          <rect x="34" y="79" width="46" height="6" rx="3" fill="#cbd5e1"></rect>
+          <rect x="34" y="79" width="28" height="6" rx="3" fill="#3b82f6"></rect>
+        </svg></div><div class="research-body"><div class="research-title">多模态分割中的目标缺失</div><div class="research-desc">用 Sa2VA 做正负样本对照，检查模型是否会给图中不存在的物体生成掩码。</div><div class="tag-row"><span class="tag">Sa2VA</span><span class="tag">PyTorch</span></div></div></div><div class="research-item"><div class="research-thumb" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" fill="#eef2ff"></rect>
+          <rect x="12" y="18" width="76" height="52" rx="8" fill="#1e293b"></rect>
+          <path d="M32 58 C34 38 48 32 58 38 C68 44 68 58 58 62 C48 66 30 64 32 58 Z" fill="#3b82f6" opacity="0.75" stroke="#93c5fd" stroke-width="2" stroke-dasharray="4 2"></path>
+          <rect x="28" y="30" width="42" height="36" rx="4" fill="none" stroke="#34d399" stroke-width="1.8"></rect>
+          <circle cx="24" cy="82" r="4" fill="#3b82f6"></circle>
+          <rect x="34" y="79" width="46" height="6" rx="3" fill="#cbd5e1"></rect>
+          <rect x="34" y="79" width="28" height="6" rx="3" fill="#3b82f6"></rect>
+        </svg></div><div class="research-body"><div class="research-title">提示词与存在性判断</div><div class="research-desc">对比不同问法和显式「目标不存在」选项，同时观察分割标记的置信度和隐藏状态。</div><div class="tag-row"><span class="tag">Prompt</span><span class="tag">Python</span></div></div></div><div class="research-item"><div class="research-thumb" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" fill="#eef2ff"></rect>
+          <rect x="12" y="18" width="76" height="52" rx="8" fill="#1e293b"></rect>
+          <path d="M32 58 C34 38 48 32 58 38 C68 44 68 58 58 62 C48 66 30 64 32 58 Z" fill="#3b82f6" opacity="0.75" stroke="#93c5fd" stroke-width="2" stroke-dasharray="4 2"></path>
+          <rect x="28" y="30" width="42" height="36" rx="4" fill="none" stroke="#34d399" stroke-width="1.8"></rect>
+          <circle cx="24" cy="82" r="4" fill="#3b82f6"></circle>
+          <rect x="34" y="79" width="46" height="6" rx="3" fill="#cbd5e1"></rect>
+          <rect x="34" y="79" width="28" height="6" rx="3" fill="#3b82f6"></rect>
+        </svg></div><div class="research-body"><div class="research-title">掩码稳定性</div><div class="research-desc">比较输入缩放、裁边和色彩扰动前后的分割结果。</div><div class="tag-row"><span class="tag">Mask</span><span class="tag">Python</span></div></div></div></div>
+      </section>
+
+      <!-- Card 4: 技术栈 -->
+      <section class="bento-card" id="stack" aria-label="技术栈">
+        <div class="card-heading">
+          <span>技术栈</span>
+          <span class="card-heading-sub">Tech Stack</span>
+        </div>
+        <div class="stack-groups" id="stack-groups"><div><div class="stack-group-label">编程语言</div><div class="stack-pills"><span class="stack-pill">C / C++</span><span class="stack-pill">Python</span><span class="stack-pill">JavaScript</span></div></div><div><div class="stack-group-label">多模态视觉</div><div class="stack-pills"><span class="stack-pill">PyTorch</span><span class="stack-pill">Sa2VA</span></div></div><div><div class="stack-group-label">机器人与前端</div><div class="stack-pills"><span class="stack-pill">OpenHarmony</span><span class="stack-pill">Blockly</span></div></div><div><div class="stack-group-label">开发工具</div><div class="stack-pills"><span class="stack-pill">Git</span><span class="stack-pill">CMake</span><span class="stack-pill">Linux</span></div></div></div>
+      </section>
+    </div>
+
+    <!-- Row 3: 经历轨迹 + 竞赛成绩 + 与我联系 -->
+    <div class="bento-row-2" id="experience">
+      <!-- Card 5: 经历轨迹 -->
+      <section class="bento-card" aria-label="经历轨迹">
+        <div class="card-heading">
+          <span>经历轨迹</span>
+          <span class="card-heading-sub">Experience</span>
+        </div>
+        <div class="timeline" id="timeline-list"><div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-time">2026</div><div class="timeline-text">「言出机随」团队项目，负责工作台前端与任务解释。</div></div><div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-time">2026</div><div class="timeline-text">兰州大学 DSLab，多模态分割实验。</div></div><div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-time">2025 – 至今</div><div class="timeline-text">兰州大学计算机科学与技术专业本科在读。</div></div></div>
+      </section>
+
+      <!-- Card 7: 与我联系 -->
+      <section class="bento-card" id="connect" aria-label="与我联系">
+        <div class="card-heading">
+          <span>与我联系</span>
+          <span class="card-heading-sub">Connect</span>
+        </div>
+        <div class="connect-list">
+
+          <button class="connect-btn" id="btn-email" type="button" style="display: flex;">
+            <span class="connect-btn-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <span id="email-label">复制兰大邮箱</span>
+            </span>
+            
+          </button>
+
+          <div class="connect-btn" style="cursor:default;">
+            <span class="connect-btn-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+              <span>兰州大学 DSLab 实验室</span>
+            </span>
+          </div>
+
+          <button class="connect-btn primary" id="btn-print" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            <span>打印 / 导出 PDF 简历视图</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+      <span id="footer-copy">© 2026 赵明锐 (Mingrui Zhao)</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script defer src="site.js?v=5"></script>
+</body>
+</html>
